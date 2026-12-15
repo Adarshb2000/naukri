@@ -1,0 +1,142 @@
+{
+ "jd": "Backend Engineer\nRequirements\n- 4+ years building backend services\n- Strong Java or Go\n- Experience with messaging systems\n- MongoDB\n- Containers and orchestration\nNice to have: mentoring junior engineers",
+ "resume": "Ravi Example\nravi@example.com | Pune, India\nSkills\nJava, Spring Boot, PostgreSQL, Redis, AWS\nExperience\nNorthwind | Software Engineer Feb 2023 - Present\n• Built order services in Java and Spring Boot that handle 4M requests a day\n• Moved invoice creation to SQS consumers, so a slow bank no longer blocks checkout\n• Worked on the Falcon migration\n• Guided two new graduates through their first releases\nContoso | Software Engineer Intern Jan 2022 - Jun 2022\n• Wrote a nightly job that copies sales data to PostgreSQL\nEducation\nB.Tech in Computer Science, Example University 2018 - 2022",
+ "jobs": [
+  [
+   "Northwind",
+   "Software Engineer",
+   false
+  ],
+  [
+   "Contoso",
+   "Software Engineer Intern",
+   true
+  ]
+ ],
+ "skills": [
+  "Java",
+  "Spring Boot",
+  "PostgreSQL",
+  "Redis",
+  "AWS",
+  "SQS"
+ ],
+ "match": [
+  [
+   "4+ years building backend services",
+   [
+    "partial"
+   ]
+  ],
+  [
+   "Java or Go",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Experience with messaging systems",
+   [
+    "met"
+   ]
+  ],
+  [
+   "MongoDB",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Containers and orchestration",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Mentoring junior engineers",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Bachelor's degree in Computer Science",
+   [
+    "met"
+   ]
+  ],
+  [
+   "GraphQL",
+   [
+    "missing"
+   ]
+  ]
+ ],
+ "bullets": [
+  [
+   "Built order services in Java and Spring Boot that handle 4M requests a day",
+   [
+    "none",
+    "no_result"
+   ]
+  ],
+  [
+   "Moved invoice creation to SQS consumers, so a slow bank no longer blocks checkout",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Worked on the Falcon migration",
+   [
+    "vague",
+    "jargon"
+   ]
+  ],
+  [
+   "Guided two new graduates through their first releases",
+   [
+    "no_result",
+    "none"
+   ]
+  ],
+  [
+   "Wrote a nightly job that copies sales data to PostgreSQL",
+   [
+    "no_result"
+   ]
+  ],
+  [
+   "Responsible for various backend tasks",
+   [
+    "vague"
+   ]
+  ]
+ ],
+ "reqs": [
+  [
+   "years",
+   "backend"
+  ],
+  [
+   "java",
+   "go"
+  ],
+  [
+   "messaging"
+  ],
+  [
+   "mongodb"
+  ],
+  [
+   "containers"
+  ],
+  [
+   "mentoring"
+  ]
+ ],
+ "names": {
+  "Worked on the Falcon migration": [
+   "Falcon"
+  ]
+ }
+}

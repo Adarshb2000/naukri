@@ -1,0 +1,187 @@
+{
+ "jd": "Senior Data Analyst, Globex\nGlobex is a global leader in retail technology. Founded in 2004, we serve 40 countries.\nWhat you will do\n- Own dashboards used by the sales leadership team\n- Design and read out A/B tests\nWhat we need\n- 5+ years in an analytics role\n- Advanced SQL\n- Python for data analysis\n- A BI tool such as Tableau, Looker or Power BI\n- Comfortable presenting findings to executives\nPreferred\n- dbt or a similar transformation tool\n- Experience with Snowflake\nWe offer free lunch, a pension and 30 days of leave. Globex is an equal opportunity employer.",
+ "resume": "Mina Sample\nmina@example.com | Leeds, United Kingdom | linkedin.com/in/mina-sample\nSummary\nAnalyst who turns messy sales data into decisions.\nExperience\nFabrikam, Data Analyst Mar 2021 - Present\n• Wrote window-function and recursive queries over a 2B-row warehouse, cutting the weekly report from 6 hours to 20 minutes\n• Built 14 Looker dashboards that replaced spreadsheets for 60 store managers\n• Ran pricing experiments with control groups in 35 stores, which led to a 4% rise in margin\n• Presented quarterly demand findings to the CFO and COO\n• Maintained the BlueHeron feed\nTailspin, Junior Analyst Jul 2019 - Feb 2021\n• Cleaned survey data in Excel\n• Helped with reporting and other duties\n• Automated supplier scorecards in Python with pandas, saving two days a month\nEducation\nBSc Statistics, Example University 2016 - 2019\nSkills\nSQL, Python, pandas, Looker, Excel, BigQuery",
+ "jobs": [
+  [
+   "Fabrikam",
+   "Data Analyst",
+   false
+  ],
+  [
+   "Tailspin",
+   "Junior Analyst",
+   false
+  ]
+ ],
+ "skills": [
+  "SQL",
+  "Python",
+  "pandas",
+  "Looker",
+  "Excel",
+  "BigQuery"
+ ],
+ "match": [
+  [
+   "5+ years in an analytics role",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Advanced SQL",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Python for data analysis",
+   [
+    "met"
+   ]
+  ],
+  [
+   "A BI tool such as Tableau, Looker or Power BI",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Design and read out A/B tests",
+   [
+    "met",
+    "partial"
+   ]
+  ],
+  [
+   "Comfortable presenting findings to executives",
+   [
+    "met"
+   ]
+  ],
+  [
+   "dbt or a similar transformation tool",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Experience with Snowflake",
+   [
+    "missing",
+    "partial"
+   ]
+  ],
+  [
+   "Own dashboards used by the sales leadership team",
+   [
+    "partial",
+    "met"
+   ]
+  ],
+  [
+   "Machine learning model deployment",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Degree in a quantitative field",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Managing a team of analysts",
+   [
+    "missing"
+   ]
+  ]
+ ],
+ "bullets": [
+  [
+   "Wrote window-function and recursive queries over a 2B-row warehouse, cutting the weekly report from 6 hours to 20 minutes",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Built 14 Looker dashboards that replaced spreadsheets for 60 store managers",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Ran pricing experiments with control groups in 35 stores, which led to a 4% rise in margin",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Presented quarterly demand findings to the CFO and COO",
+   [
+    "no_result"
+   ]
+  ],
+  [
+   "Maintained the BlueHeron feed",
+   [
+    "jargon",
+    "vague"
+   ]
+  ],
+  [
+   "Cleaned survey data in Excel",
+   [
+    "no_result"
+   ]
+  ],
+  [
+   "Helped with reporting and other duties",
+   [
+    "vague"
+   ]
+  ],
+  [
+   "Automated supplier scorecards in Python with pandas, saving two days a month",
+   [
+    "none"
+   ]
+  ]
+ ],
+ "reqs": [
+  [
+   "dashboards"
+  ],
+  [
+   "a b tests"
+  ],
+  [
+   "years",
+   "analytics"
+  ],
+  [
+   "sql"
+  ],
+  [
+   "python"
+  ],
+  [
+   "tableau"
+  ],
+  [
+   "presenting"
+  ],
+  [
+   "dbt"
+  ],
+  [
+   "snowflake"
+  ]
+ ],
+ "names": {
+  "Maintained the BlueHeron feed": [
+   "BlueHeron"
+  ]
+ }
+}

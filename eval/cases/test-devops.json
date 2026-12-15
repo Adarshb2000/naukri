@@ -1,0 +1,188 @@
+{
+ "jd": "Platform Engineer\nWe run payments for small shops. Our team is four people and remote-first.\nYou will need:\n* 3+ years operating production Linux systems\n* Kubernetes in production\n* Infrastructure as code (Terraform or Pulumi)\n* Monitoring and alerting\n* On-call experience\n* A scripting language, Python or Bash\nBonus points for cost optimisation work and for PCI DSS knowledge.\nSalary 70-90k. Apply now with your CV.",
+ "resume": "Luis Placeholder\nluis@example.com | Madrid, Spain\nSkills\nAWS, ECS, Docker, CloudFormation, Grafana, Prometheus, Python, GitHub Actions\nExperience\nWingtip Toys | Site Reliability Engineer May 2022 - Present\n• Run 70 containers on ECS across three regions with 99.95% uptime\n• Defined every AWS account in CloudFormation, so a new region takes a day instead of three weeks\n• Set up Prometheus alerts and Grafana boards that cut detection time from 25 to 4 minutes\n• Share a one-week-in-four pager rotation and write the incident reviews\n• Moved batch work to spot instances, lowering the monthly bill by 31%\n• Integrated Kestrel with Osprey\nAdventure Works | Systems Administrator Intern Jun 2021 - Dec 2021\n• Patched 40 Ubuntu servers with Python scripts\n• Improved several internal processes\nEducation\nBEng Telecommunications, Example Polytechnic 2017 - 2021",
+ "jobs": [
+  [
+   "Wingtip Toys",
+   "Site Reliability Engineer",
+   false
+  ],
+  [
+   "Adventure Works",
+   "Systems Administrator Intern",
+   true
+  ]
+ ],
+ "skills": [
+  "AWS",
+  "ECS",
+  "Docker",
+  "CloudFormation",
+  "Grafana",
+  "Prometheus",
+  "Python",
+  "GitHub Actions"
+ ],
+ "match": [
+  [
+   "3+ years operating production Linux systems",
+   [
+    "met",
+    "partial"
+   ]
+  ],
+  [
+   "Kubernetes in production",
+   [
+    "missing",
+    "partial"
+   ]
+  ],
+  [
+   "Infrastructure as code (Terraform or Pulumi)",
+   [
+    "partial"
+   ]
+  ],
+  [
+   "Monitoring and alerting",
+   [
+    "met"
+   ]
+  ],
+  [
+   "On-call experience",
+   [
+    "met"
+   ]
+  ],
+  [
+   "A scripting language, Python or Bash",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Cost optimisation work",
+   [
+    "met"
+   ]
+  ],
+  [
+   "PCI DSS knowledge",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "CI/CD pipelines",
+   [
+    "met",
+    "partial"
+   ]
+  ],
+  [
+   "Azure",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Writing incident reviews",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Public speaking",
+   [
+    "missing"
+   ]
+  ]
+ ],
+ "bullets": [
+  [
+   "Run 70 containers on ECS across three regions with 99.95% uptime",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Defined every AWS account in CloudFormation, so a new region takes a day instead of three weeks",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Set up Prometheus alerts and Grafana boards that cut detection time from 25 to 4 minutes",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Share a one-week-in-four pager rotation and write the incident reviews",
+   [
+    "no_result"
+   ]
+  ],
+  [
+   "Moved batch work to spot instances, lowering the monthly bill by 31%",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Integrated Kestrel with Osprey",
+   [
+    "jargon"
+   ]
+  ],
+  [
+   "Patched 40 Ubuntu servers with Python scripts",
+   [
+    "no_result"
+   ]
+  ],
+  [
+   "Improved several internal processes",
+   [
+    "vague"
+   ]
+  ]
+ ],
+ "reqs": [
+  [
+   "linux"
+  ],
+  [
+   "kubernetes"
+  ],
+  [
+   "terraform"
+  ],
+  [
+   "monitoring"
+  ],
+  [
+   "on call"
+  ],
+  [
+   "python"
+  ],
+  [
+   "cost"
+  ],
+  [
+   "pci"
+  ]
+ ],
+ "names": {
+  "Integrated Kestrel with Osprey": [
+   "Kestrel",
+   "Osprey"
+  ],
+  "Patched 40 Ubuntu servers with Python scripts": [
+   "Ubuntu"
+  ]
+ }
+}

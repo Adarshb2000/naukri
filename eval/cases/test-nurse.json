@@ -1,0 +1,183 @@
+{
+ "jd": "Charge Nurse, Intensive Care\nSt Example Hospital is proud of its 100-year history.\nEssential\nRegistered Nurse licence\nAt least 3 years in critical care\nLeading a shift\nExperience with electronic patient records\nTeaching students or new staff\nDesirable\nAdvanced life support certificate\nResearch or audit experience\nInfection control lead\nBenefits include parking and a gym.",
+ "resume": "Asha Testcase\nasha@example.com | Dublin, Ireland\nRegistered Nurse (NMBI)\nExperience\nExample General Hospital, Staff Nurse, Intensive Care Unit Sep 2020 - Present\n• Care for two ventilated patients per shift in a 22-bed unit\n• Coordinate eight nurses as nurse in charge on night shifts\n• Precept four final-year students a year, all of whom passed placement\n• Audited central-line care for six months, after which line infections fell by half\n• Chart medication and observations in Epic\nExample Community Clinic, Nurse Aug 2018 - Aug 2020\n• Performed general nursing duties\n• Gave 1,200 flu vaccinations over two winters\n• Took part in Project Lantern\nEducation\nBSc Nursing, Example University 2014 - 2018\nCertifications\nAdvanced Cardiac Life Support, 2023",
+ "jobs": [
+  [
+   "Example General Hospital",
+   "Staff Nurse",
+   false
+  ],
+  [
+   "Example Community Clinic",
+   "Nurse",
+   false
+  ]
+ ],
+ "skills": [
+  "Epic"
+ ],
+ "match": [
+  [
+   "Registered Nurse licence",
+   [
+    "met"
+   ]
+  ],
+  [
+   "At least 3 years in critical care",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Leading a shift",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Experience with electronic patient records",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Teaching students or new staff",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Advanced life support certificate",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Research or audit experience",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Infection control lead",
+   [
+    "partial",
+    "missing"
+   ]
+  ],
+  [
+   "Paediatric nursing",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Master's degree in nursing",
+   [
+    "missing",
+    "partial"
+   ]
+  ],
+  [
+   "Managing a ward budget",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Vaccination experience",
+   [
+    "met"
+   ]
+  ]
+ ],
+ "bullets": [
+  [
+   "Care for two ventilated patients per shift in a 22-bed unit",
+   [
+    "no_result",
+    "none"
+   ]
+  ],
+  [
+   "Coordinate eight nurses as nurse in charge on night shifts",
+   [
+    "no_result",
+    "none"
+   ]
+  ],
+  [
+   "Precept four final-year students a year, all of whom passed placement",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Audited central-line care for six months, after which line infections fell by half",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Chart medication and observations in Epic",
+   [
+    "no_result"
+   ]
+  ],
+  [
+   "Performed general nursing duties",
+   [
+    "vague"
+   ]
+  ],
+  [
+   "Gave 1,200 flu vaccinations over two winters",
+   [
+    "none",
+    "no_result"
+   ]
+  ],
+  [
+   "Took part in Project Lantern",
+   [
+    "jargon",
+    "vague"
+   ]
+  ]
+ ],
+ "reqs": [
+  [
+   "registered nurse"
+  ],
+  [
+   "critical care"
+  ],
+  [
+   "shift"
+  ],
+  [
+   "electronic"
+  ],
+  [
+   "teaching"
+  ],
+  [
+   "life support"
+  ],
+  [
+   "audit"
+  ],
+  [
+   "infection"
+  ]
+ ],
+ "names": {
+  "Chart medication and observations in Epic": [
+   "Epic"
+  ],
+  "Took part in Project Lantern": [
+   "Lantern"
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+# NVIDIA GPU for the bundled model. Needs the NVIDIA driver and Container Toolkit (linux/amd64).
+# Same CUDA build of llama.cpp as paisa's docker-compose.gpu.yml.
+# No --n-gpu-layers on purpose: llama.cpp then puts on the GPU what fits in free memory and
+# the rest on the CPU. Forcing every layer crashes a 4 GB card when another model holds it.
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:6bbf1bd33f7f5e12bbeb6d6f08c1df30367bb03727521bc222e286ee083eb5e3
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

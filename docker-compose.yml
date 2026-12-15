@@ -1,0 +1,69 @@
+# Resume Check: the page and API (app) plus a small local model (llm).
+# NVIDIA GPU: docker-compose.gpu.yml. Share paisa's model instead: docker-compose.paisa.yml.
+# Pick files with COMPOSE_FILE in .env (see .env.example).
+name: resume-check
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    # There is no login, so it listens on this machine only. Put your proxy in front of it.
+    ports:
+      - "${RESUME_BIND:-127.0.0.1}:${RESUME_PORT:-3427}:8000"
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://llm:8080/v1}
+      LLM_MODEL: ${LLM_MODEL:-text}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-180}
+      MAX_WAITING: ${MAX_WAITING:-5}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks: [default]
+
+  # Same llama.cpp build and model as paisa. The first start downloads 1.3 GB.
+  # It unloads after LLM_IDLE_SECONDS without requests (-1: never) and reloads on the next one.
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:fd349ea1bebb5b2eb1e31987260d955261d6c9f2d72bf7768d7922e76f0dcb1a
+    restart: unless-stopped
+    command:
+      - -hf
+      - ${LLM_HF_MODEL:-unsloth/Qwen3.5-2B-GGUF:Q4_K_M}
+      - --no-mmproj
+      - --alias
+      - ${LLM_MODEL:-text}
+      - --ctx-size
+      - "8192"
+      - --parallel
+      - "1"
+      # Saved prompts in system RAM, MiB. The default is 8192.
+      - --cache-ram
+      - "512"
+      - --jinja
+      - --chat-template-kwargs
+      - '{"enable_thinking":false}'
+      - --sleep-idle-seconds
+      - "${LLM_IDLE_SECONDS:-300}"
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+    environment:
+      HF_TOKEN: ${HUGGING_FACE_TOKEN:-}
+      LLAMA_CACHE: /models
+    volumes:
+      - llama_cache:/models
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 600s
+    networks: [default]
+
+volumes:
+  llama_cache:

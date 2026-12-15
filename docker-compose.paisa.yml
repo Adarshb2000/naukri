@@ -1,0 +1,15 @@
+# Uses the model that paisa already runs (container paisa-llm, model "text") instead of a
+# second copy, so a 4 GB card holds one model. paisa must be installed with its local model.
+services:
+  app:
+    environment:
+      LLM_BASE_URL: http://paisa-llm:8080/v1
+      LLM_MODEL: text
+    networks: [default, paisa]
+  llm:
+    profiles: ["own-model"] # not started
+
+networks:
+  paisa:
+    external: true
+    name: ${PAISA_NETWORK:-paisa_paisa-network}

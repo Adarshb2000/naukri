@@ -1,0 +1,169 @@
+{
+ "jd": "Digital Marketing Manager\nMust have\n- 5+ years in marketing\n- Paid search campaigns\n- Email automation\n- Google Analytics\n- Managing an agency or freelancers\n- Fluent Spanish\nNice to have\n- Video production\n- HubSpot",
+ "resume": "Tara Mock\ntara@example.com | Lisbon, Portugal\nExperience\nLitware | Marketing Lead Jan 2020 - Present\n• Spend $40K a month on Google Ads and brought cost per signup down from $31 to $18\n• Set up onboarding emails in Mailchimp that win back 9% of lapsed users\n• Brief and review the work of three outside designers\n• Launched Bluebird with the Orion squad\n• Handled marketing activities\nProseware | Marketing Assistant Jun 2017 - Dec 2019\n• Filmed and edited 25 product clips for YouTube\n• Wrote weekly blog posts\n• Tracked site visits and goals in GA4 and reported them monthly\nEducation\nBA Communication, Example University 2014 - 2017\nLanguages\nPortuguese, English",
+ "jobs": [
+  [
+   "Litware",
+   "Marketing Lead",
+   false
+  ],
+  [
+   "Proseware",
+   "Marketing Assistant",
+   false
+  ]
+ ],
+ "skills": [
+  "Google Ads",
+  "Mailchimp",
+  "GA4"
+ ],
+ "match": [
+  [
+   "5+ years in marketing",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Paid search campaigns",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Email automation",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Google Analytics",
+   [
+    "met"
+   ]
+  ],
+  [
+   "Managing an agency or freelancers",
+   [
+    "met",
+    "partial"
+   ]
+  ],
+  [
+   "Fluent Spanish",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Video production",
+   [
+    "met"
+   ]
+  ],
+  [
+   "HubSpot",
+   [
+    "missing",
+    "partial"
+   ]
+  ],
+  [
+   "Event planning",
+   [
+    "missing"
+   ]
+  ],
+  [
+   "Salesforce",
+   [
+    "missing"
+   ]
+  ]
+ ],
+ "bullets": [
+  [
+   "Spend $40K a month on Google Ads and brought cost per signup down from $31 to $18",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Set up onboarding emails in Mailchimp that win back 9% of lapsed users",
+   [
+    "none"
+   ]
+  ],
+  [
+   "Brief and review the work of three outside designers",
+   [
+    "no_result"
+   ]
+  ],
+  [
+   "Launched Bluebird with the Orion squad",
+   [
+    "jargon"
+   ]
+  ],
+  [
+   "Handled marketing activities",
+   [
+    "vague"
+   ]
+  ],
+  [
+   "Filmed and edited 25 product clips for YouTube",
+   [
+    "no_result"
+   ]
+  ],
+  [
+   "Wrote weekly blog posts",
+   [
+    "no_result",
+    "vague"
+   ]
+  ]
+ ],
+ "reqs": [
+  [
+   "years",
+   "marketing"
+  ],
+  [
+   "search"
+  ],
+  [
+   "email"
+  ],
+  [
+   "analytics"
+  ],
+  [
+   "agency"
+  ],
+  [
+   "spanish"
+  ],
+  [
+   "video"
+  ],
+  [
+   "hubspot"
+  ]
+ ],
+ "names": {
+  "Set up onboarding emails in Mailchimp that win back 9% of lapsed users": [
+   "Mailchimp"
+  ],
+  "Launched Bluebird with the Orion squad": [
+   "Bluebird",
+   "Orion"
+  ],
+  "Filmed and edited 25 product clips for YouTube": [
+   "YouTube"
+  ]
+ }
+}

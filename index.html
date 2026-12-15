@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Check</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Resume Check</h1>
+      <p>Scores a resume on what applicant tracking systems and commercial checkers look at. The score is worked out in this browser.</p>
+    </header>
+    <section class="inputs" aria-label="Your files">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".pdf,.docx,.txt">
+        <strong id="dropTitle">Choose your resume</strong>
+        <span id="dropHint">or drop it here. PDF, DOCX or TXT.</span>
+      </label>
+      <div class="jd">
+        <label for="jd">Job description <span>optional, moves the score by up to 10 points</span></label>
+        <textarea id="jd" placeholder="Paste the full posting, including requirements"></textarea>
+      </div>
+    </section>
+    <p id="status" role="status"></p>
+    <div id="results" hidden></div>
+    <details class="method">
+      <summary>How the score works</summary>
+      <div id="method"></div>
+    </details>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+Software Development Engineer II (SDE 2)
+We are looking for a backend engineer to join our payments platform team in Bangalore.
+
+Responsibilities
+Design and build scalable microservices and REST APIs for the payments platform.
+Own services end to end, mentor junior engineers and collaborate with cross-functional stakeholders.
+
+Requirements
+3+ years of experience building backend systems
+Bachelor's degree in Computer Science or equivalent experience
+Strong in Java, Kotlin or Go, with Spring Boot
+Experience with PostgreSQL, Redis and Kafka
+Hands-on with AWS, Docker and K8s
+CI/CD and unit testing
+
+Nice to have
+Terraform, Grafana
