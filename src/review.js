@@ -49,7 +49,16 @@ export function applyKnown(match, lines) {
   return enough ? { ...match, status: "met", line: where.find(Boolean) } : match;
 }
 
-export function createReview(h) {
+/** The resume lines that a line the model was given, or a bullet, came from. */
+export function locate(resume, text) {
+  const bare = text.replace(/^•\s*/, "");
+  const b = resume.bullets.findIndex((x) => x === bare || (bare.length >= 800 && x.startsWith(bare)));
+  if (b >= 0) return resume.bulletLines[b];
+  const n = resume.lines.findIndex((l) => l.text.replace(/\s+/g, " ").trim() === text);
+  return n >= 0 ? [n] : [];
+}
+
+export function createReview(h, ui) {
   const button = h("button", { type: "button" }, "Review with AI");
   const note = h("p", { className: "note" });
   const bar = h("progress", { hidden: true, max: 1, value: 0, ariaLabel: "Review progress" });
@@ -74,6 +83,7 @@ export function createReview(h) {
     list.replaceChildren();
     idle();
   }
+  const at = (text) => locate(current.resume, text);
 
   async function run() {
     if (stop) { stop.abort(); return; }
@@ -138,9 +148,10 @@ export function createReview(h) {
         h("ul", { className: "asks" }, sorted.map((m) => h("li", {},
           h("em", { className: m.status }, STATUS[m.status].label),
           h("div", {}, h("strong", {}, m.requirement), !m.must && h("small", {}, "Preferred"),
-            m.line && h("q", {}, m.line.replace(/^•\s*/, "")), STATUS[m.status].tip && h("p", {}, STATUS[m.status].tip)))))),
+            m.line && (ui.where(at(m.line), m.requirement, m.status === "met" ? "good" : "note", m.line.replace(/^•\s*/, ""))
+              ?? h("q", {}, m.line.replace(/^•\s*/, ""))), STATUS[m.status].tip && h("p", {}, STATUS[m.status].tip)))))),
       bullets.length > 0 && h("div", {}, h("h3", {}, "Bullets to look at"),
-        problems.length ? h("ul", { className: "asks one" }, problems.map((b) => h("li", {}, h("div", {}, h("q", {}, b.bullet),
+        problems.length ? h("ul", { className: "asks one" }, problems.map((b) => h("li", {}, h("div", {}, ui.where(at(b.bullet), "Bullet to look at", "bad", b.bullet) ?? h("q", {}, b.bullet),
           b.vague && h("p", {}, "Hard to tell what you did. Name the thing you built, changed or ran."),
           !b.vague && b.no_result && h("p", {}, "Says what you did but not what came of it. Add the effect if you know it."),
           b.names.length > 0 && h("p", {}, `Would someone outside the company know ${b.names.join(", ")}? If not, say in a few words what it is.`)))))
@@ -149,6 +160,7 @@ export function createReview(h) {
         h("ul", {}, profile.jobs.map((j) => h("li", {}, `${j.title}, ${j.company || "employer not read"}${j.start ? `, ${j.start} to ${j.end || "?"}` : ""}${j.internship ? " (internship)" : ""}`))),
         h("p", {}, `Skills: ${profile.skills.join(", ") || "none found"}`)),
     ].filter(Boolean));
+    ui.sync();
   }
 
   button.addEventListener("click", run);

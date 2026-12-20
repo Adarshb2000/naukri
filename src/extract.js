@@ -26,7 +26,8 @@ async function fromPdf(buffer, pdfjs) {
   let images = 0, columns = false;
   for (let p = 1; p <= doc.numPages; p++) {
     const page = await doc.getPage(p);
-    const width = page.getViewport({ scale: 1 }).width;
+    const view = page.getViewport({ scale: 1 });
+    const width = view.width;
     const items = (await page.getTextContent()).items
       .filter((i) => i.str && i.str.trim())
       .map((i) => ({ s: i.str, x: i.transform[4], y: i.transform[5], w: i.width,
@@ -34,7 +35,13 @@ async function fromPdf(buffer, pdfjs) {
     for (const a of await page.getAnnotations()) if (a.url) links.push(a.url);
     const ops = await page.getOperatorList();
     images += ops.fnArray.filter((f) => f === pdfjs.OPS.paintImageXObject).length;
-    lines.push(...streamLines(items));
+    // Where each line sits on its page, as fractions of the page, for the resume panel.
+    lines.push(...streamLines(items).map(({ items: its, y, h, ...line }) => {
+      const x0 = Math.min(...its.map((i) => i.x)), x1 = Math.max(...its.map((i) => i.x + i.w));
+      const [vx, vy] = view.convertToViewportPoint(x0, y);
+      return { ...line, box: { page: p - 1, left: vx / width, top: (vy - 0.85 * h) / view.height,
+        width: (x1 - x0) / width, height: (1.15 * h) / view.height } };
+    }));
     const rows = visualRows(items);
     rowsOut.push(...rows.map((r) => r.map((s) => s.s).join("   ")));
     columns ||= hasColumns(rows, width);
@@ -67,7 +74,7 @@ function streamLines(items) {
       if (it.h > cur.h) { cur.h = it.h; cur.y = it.y; }
     } else groups.push((cur = { y: it.y, h: it.h, items: [it] }));
   }
-  return groups.map((g) => ({ text: joinItems(g.items), x: g.items[0].x })).filter((l) => l.text);
+  return groups.map((g) => ({ text: joinItems(g.items), x: g.items[0].x, items: g.items, y: g.y, h: g.h })).filter((l) => l.text);
 }
 
 // Rows as they look on the page, each split into segments at wide gaps.

@@ -3,6 +3,7 @@ import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { checkFile } from "./check.js";
 import { GROUPS } from "./score.js";
 import { createReview } from "./review.js";
+import { createViewer } from "./viewer.js";
 import { adjustForJob, finalScore, FACTORS, MAX_SHIFT } from "./jd.js";
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -16,7 +17,50 @@ const h = (tag, props = {}, ...kids) => {
   return el;
 };
 
-const review = createReview(h);
+// A pointer that has a place on the resume: a button that marks its lines in the resume panel.
+// tone "bad" also marks the lines before anything is chosen; "good" marks in green.
+const where = (lines, label, tone = "bad", text = "Show on resume") => {
+  if (!lines?.length) return null;
+  const b = h("button", { type: "button", className: text === "Show on resume" || text === "Show all on resume" ? "where" : "where quote",
+    title: "Show on resume", ariaPressed: "false" }, text);
+  Object.assign(b.dataset, { lines: lines.join(" "), tone, label });
+  return b;
+};
+const linesOf = (b) => b.dataset.lines.split(" ").map(Number);
+const pointers = () => [...$("results").querySelectorAll("button[data-lines]")];
+const keyOf = (b) => `${b.dataset.label}|${b.dataset.lines}`;
+let chosen = "";
+
+function choose(b) {
+  const off = !b || keyOf(b) === chosen;
+  chosen = off ? "" : keyOf(b);
+  for (const p of pointers()) p.ariaPressed = String(!off && keyOf(p) === chosen);
+  if (off) viewer.show(); else viewer.show(linesOf(b), b.dataset.tone, b.dataset.label);
+}
+
+// Reads the pointers on the page, so the resume panel marks the lines they are about.
+function sync() {
+  const all = pointers();
+  viewer.sync(new Set(all.flatMap(linesOf)), new Set(all.filter((b) => b.dataset.tone === "bad").flatMap(linesOf)));
+  if (!chosen) return;
+  if (all.some((b) => keyOf(b) === chosen)) for (const p of all) p.ariaPressed = String(keyOf(p) === chosen);
+  else choose(null);
+}
+
+// A marked line was chosen on the resume: go to its most specific pointer, then the next one.
+function pick(n) {
+  const about = pointers().filter((b) => linesOf(b).includes(n)).sort((a, z) => linesOf(a).length - linesOf(z).length);
+  if (!about.length) return;
+  const next = about[(about.findIndex((b) => keyOf(b) === chosen) + 1) % about.length];
+  for (let d = next.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+  if (keyOf(next) !== chosen) choose(next);
+  next.scrollIntoView({ block: "center" });
+  next.focus({ preventScroll: true });
+}
+
+const viewer = createViewer(h, pdfjs, pick);
+$("view").append(viewer.el);
+const review = createReview(h, { where, sync });
 let checked = null;
 let turn = 0;
 
@@ -26,17 +70,22 @@ async function load(file) {
   $("status").className = "";
   $("status").textContent = `Reading ${file.name}…`;
   try {
-    const done = await checkFile(file.name, await file.arrayBuffer(), pdfjs);
+    const buffer = await file.arrayBuffer();
+    const done = await checkFile(file.name, buffer, pdfjs);
     if (mine !== turn) return;
     checked = done;
+    chosen = "";
+    const drawn = viewer.load(done.file, buffer);
     $("dropTitle").textContent = file.name;
     $("dropHint").textContent = "Choose or drop another file to replace it.";
     $("status").textContent = "";
     render();
+    await drawn;
+    if (mine === turn) sync();
   } catch (e) {
     if (mine !== turn) return;
     checked = null;
-    $("results").hidden = true;
+    $("work").hidden = true;
     // The failed file is not loaded, so the drop box must not keep naming the previous one.
     $("dropTitle").textContent = "Choose your resume";
     $("dropHint").textContent = "or drop it here. PDF, DOCX or TXT.";
@@ -64,7 +113,8 @@ function render() {
   const open = new Set([...document.querySelectorAll("#results details[open]")].map((d) => d.dataset.key));
   $("results").replaceChildren(...[scorePanel(score, result, jd), jd && jobPanel(jd), review.el, fixes(result), groups(result), parserPanel(file)].filter(Boolean));
   for (const d of document.querySelectorAll("#results details")) if (open.has(d.dataset.key)) d.open = true;
-  $("results").hidden = false;
+  $("work").hidden = false;
+  sync();
 }
 
 function scorePanel(score, result, jd) {
@@ -84,7 +134,8 @@ function scorePanel(score, result, jd) {
 function jobPanel(jd) {
   const list = (items) => h("ul", { className: "pointers" }, items.map((i) => h("li", {},
     h("span", { className: `pts ${i.points > 0 ? "up" : i.points < 0 ? "down" : ""}` }, signed(i.points, 2)),
-    h("div", {}, h("strong", {}, i.label), h("small", {}, FACTOR_NAMES[i.factor]), h("p", {}, i.tip)))));
+    h("div", {}, h("strong", {}, i.label), h("small", {}, FACTOR_NAMES[i.factor]), h("p", {}, i.tip),
+      where(i.lines, i.label, i.ok ? "good" : "note")))));
   const order = (a, b) => Math.abs(b.points) - Math.abs(a.points);
   const down = jd.items.filter((i) => i.points < 0).sort(order);
   const up = jd.items.filter((i) => i.points > 0).sort(order);
@@ -102,12 +153,14 @@ function jobPanel(jd) {
     jd.notes.map((n) => h("p", { className: "note" }, n)));
 }
 
+const union = (c) => [...new Set(c.evidence.flatMap((e) => e.lines))].sort((a, b) => a - b);
+
 function fixes(result) {
   const todo = result.checks.filter((c) => c.earned < c.max).sort((a, b) => (b.max - b.earned) - (a.max - a.earned)).slice(0, 5);
   if (!todo.length) return null;
   return h("section", {}, h("h2", {}, "Fix these first"),
     h("ol", { className: "fixes" }, todo.map((c) => h("li", {},
-      h("span", { className: "pts" }, `+${(c.max - c.earned).toFixed(1)}`), h("div", {}, h("strong", {}, c.label), h("p", {}, `${c.detail} ${c.fix}`))))));
+      h("span", { className: "pts" }, `+${(c.max - c.earned).toFixed(1)}`), h("div", {}, h("strong", {}, c.label), h("p", {}, `${c.detail} ${c.fix}`), where(union(c), c.label))))));
 }
 
 function groups(result) {
@@ -117,10 +170,13 @@ function groups(result) {
     return h("div", { className: "group" },
       h("h3", {}, g.name, h("span", {}, `${total("earned")} of ${total("max")}`)),
       checks.map((c) => {
+        // Evidence of a check that has full points is worth a look but is not a problem.
+        const tone = c.earned < c.max ? "bad" : "note";
         const el = h("details", { className: c.status },
           h("summary", {}, h("em", {}, { pass: "Pass", warn: "Partly", fail: "Fix" }[c.status]), h("span", {}, c.label), h("b", {}, `${c.earned}/${c.max}`)),
           h("p", {}, c.detail), c.fix && h("p", {}, c.fix),
-          c.evidence.length > 0 && h("ul", {}, c.evidence.map((e) => h("li", {}, e))));
+          c.evidence.length > 0 && h("ul", {}, c.evidence.map((e) => h("li", {}, where(e.lines, c.label, tone, e.text) ?? e.text))),
+          c.evidence.length > 1 && h("p", {}, where(union(c), c.label, tone, "Show all on resume")));
         el.dataset.key = c.label;
         return el;
       }));
@@ -148,6 +204,10 @@ $("method").append(
   h("p", {}, `A job description moves the score by at most ${MAX_SHIFT} points either way: ${Object.entries(FACTORS).map(([k, v]) => `${FACTOR_NAMES[k].toLowerCase()} ${v}`).join(", ")}. Each item found adds its share and each one missing takes the same share away. Required skills count double preferred ones.`),
   h("p", {}, "Not checked: spelling, grammar, whether claims are true, and skills outside the built-in list. English resumes only."));
 
+$("results").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-lines]");
+  if (b) choose(b);
+});
 $("file").addEventListener("change", (e) => { load(e.target.files[0]); e.target.value = ""; });
 for (const t of ["dragover", "drop"]) window.addEventListener(t, (e) => e.preventDefault());
 $("drop").addEventListener("dragover", () => $("drop").classList.add("over"));

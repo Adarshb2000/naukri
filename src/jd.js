@@ -95,7 +95,10 @@ function groupAlternatives(text, hits) {
 export function adjustForJob(jd, r) {
   jd = stripBoilerplate(jd);
   const items = [];
-  const push = (factor, share, ok, label, tip) => items.push({ factor, points: ok === null ? 0 : ok ? share : -share, ok, label, tip });
+  // lines: where on the resume the item was found, when it has a place.
+  const push = (factor, share, ok, label, tip, lines = []) =>
+    items.push({ factor, points: ok === null ? 0 : ok ? share : -share, ok, label, tip, lines: [...new Set(lines)].sort((a, b) => a - b) });
+  const linesOf = (hits, names) => hits.filter((s) => names.includes(s.name)).map((s) => r.lineAt(s.start));
   const notes = [];
 
   // Hard skills: the largest share, as in Jobscan's published order.
@@ -131,7 +134,8 @@ export function adjustForJob(jd, r) {
     const exact = w.spelling.find((s) => new RegExp(`(?<![a-z0-9])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "i").test(r.text));
     push("hard", (pool * w.weight) / total, got.length > 0, (got.length ? got.join(", ") : key) + level,
       got.length ? (exact ? "On your resume." : `You write it differently. Also use the posting's wording: "${w.spelling[0]}".`)
-        : w.names.length > 1 ? "None of these found. Add one only if you have used it." : "Not found. Add it only if you have used it.");
+        : w.names.length > 1 ? "None of these found. Add one only if you have used it." : "Not found. Add it only if you have used it.",
+      linesOf(mine, got));
   }
   if (!wanted.size) notes.push("No known hard skills were recognised in this job description, so that factor is 0.");
 
@@ -154,7 +158,8 @@ export function adjustForJob(jd, r) {
     const mineY = Math.max(r.months / 12, stated);
     const shown = Math.round(mineY * 10) / 10;
     push("years", FACTORS.years, mineY >= years ? true : mineY >= years - 0.5 ? null : false, `${years}+ years of experience`,
-      mineY ? `Your dates show about ${shown} years, not counting internships.` : "No dated full-time experience could be read.");
+      mineY ? `Your dates show about ${shown} years, not counting internships.` : "No dated full-time experience could be read.",
+      r.jobs.filter((j) => !j.intern).map((j) => j.n));
   }
 
   const asked = DEGREES.filter(([, , re]) => re.test(jd)).at(-1);
@@ -168,17 +173,20 @@ export function adjustForJob(jd, r) {
 
   const softHits = findSkills(jd, SOFT_SKILLS);
   const soft = [...new Set(softHits.map((s) => s.name))];
-  const mySoft = new Set(findSkills(r.text, SOFT_SKILLS).map((s) => s.name));
+  const softMine = findSkills(r.text, SOFT_SKILLS);
+  const mySoft = new Set(softMine.map((s) => s.name));
   for (const s of soft) push("soft", FACTORS.soft / soft.length, mySoft.has(s), s,
-    mySoft.has(s) ? "Shown on your resume." : "Not found. Show it through a result instead of listing it.");
+    mySoft.has(s) ? "Shown on your resume." : "Not found. Show it through a result instead of listing it.", linesOf(softMine, [s]));
 
   // Level words such as "senior" are dropped from the title match, but they are still part of the title.
   const titleWords = new Set([...(want ?? "").split(" "), ...(title ?? "").toLowerCase().split(/[^a-z]+/)]);
   const terms = repeatedTerms(jd, [...skillHits, ...softHits]).filter(([w]) => !titleWords.has(w));
   const low = r.text.toLowerCase();
   for (const [w, n] of terms) {
-    const ok = low.includes(w.replace(/(ies|s)$/, ""));
-    push("terms", FACTORS.terms / terms.length, ok, w, `Used ${n} times in the posting${ok ? " and on your resume." : ", not on your resume."}`);
+    const stem = w.replace(/(ies|s)$/, "");
+    const ok = low.includes(stem);
+    push("terms", FACTORS.terms / terms.length, ok, w, `Used ${n} times in the posting${ok ? " and on your resume." : ", not on your resume."}`,
+      r.lines.flatMap((l, i) => (l.text.toLowerCase().includes(stem) ? [i] : [])));
   }
 
   const shift = items.reduce((s, i) => s + i.points, 0);

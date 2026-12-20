@@ -4,6 +4,7 @@ Scores a resume out of 100 on what applicant tracking systems and commercial che
 
 - **Score:** rule-based, worked out in the browser from a PDF, DOCX or TXT file. An optional job description moves it by at most 10 points either way, and each pointer shows its own signed points.
 - **AI review:** on request, a small local model (Qwen3.5 2B on llama.cpp) reads the resume against the job description. It shows which requirements are met and by which line, which bullets are vague or lack a result, and which names an outsider would not know. It does not change the score.
+- **Resume panel:** the resume is shown beside the results, drawn in the browser. Lines that a pointer is about are marked. Choosing a pointer marks its lines, and choosing a marked line goes to its pointers. A PDF is shown as its pages (the first 5), a DOCX or TXT as its lines of text.
 
 There is no industry-standard ATS score. Vendors publish what they check, not their weights, so the weights here are this app's own. The "How the score works" panel lists the sources.
 

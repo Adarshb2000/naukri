@@ -73,8 +73,8 @@ pre { max-height: 420px; overflow: auto; padding: 16px; background: var(--card);
   .group details > p, .group details > ul { margin-left: 0; }
 }
 
-.ai button { margin: 14px 0; padding: 10px 18px; font: inherit; font-weight: 600; color: var(--bg); background: var(--main); border: 0; border-radius: 8px; cursor: pointer; }
-.ai button:hover { filter: brightness(1.12); }
+.ai > button { margin: 14px 0; padding: 10px 18px; font: inherit; font-weight: 600; color: var(--bg); background: var(--main); border: 0; border-radius: 8px; cursor: pointer; }
+.ai > button:hover { filter: brightness(1.12); }
 .ai .note, .ai .error { max-width: 70ch; }
 .ai progress { display: block; width: 100%; height: 6px; margin-bottom: 16px; accent-color: var(--main); }
 .ai progress[hidden] { display: none; }
@@ -88,3 +88,50 @@ pre { max-height: 420px; overflow: auto; padding: 16px; background: var(--card);
 .asks q { display: block; max-width: 75ch; } .asks strong + q, .asks small + q { margin: 2px 0; }
 .asks p { color: var(--soft); font-size: .95rem; }
 .ai summary { margin-top: 16px; cursor: pointer; font-weight: 600; }
+
+/* Results beside the resume. */
+main:has(.work:not([hidden])) { max-width: 1560px; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.work[hidden] { display: none; }
+#results { container-type: inline-size; }
+#view { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; overscroll-behavior: contain;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 16px; }
+.view summary { cursor: pointer; font-weight: 700; }
+.view .note { margin: 4px 0 12px; }
+.pages { display: grid; gap: 12px; }
+.sheet { position: relative; background: #fff; border: 1px solid var(--line); }
+.sheet canvas { display: block; width: 100%; height: auto; }
+.sheet .mark { position: absolute; padding: 0; border: 0; border-radius: 2px; background: none; cursor: pointer; mix-blend-mode: multiply; }
+.sheet .mark:disabled { pointer-events: none; }
+.sheet .mark.flag { background: #ffe9a8; }
+.sheet .mark.on { background: #ffc64d; outline: 2px solid #b65c00; }
+.sheet .mark.on.good { background: #b4ecc8; outline-color: #1b7046; }
+.sheet .mark:focus-visible { outline: 3px solid #12596b; }
+.sheet.text { padding: 14px; background: var(--card); font-size: .88rem; overflow-wrap: anywhere; }
+.sheet.text .mark { position: static; display: block; width: 100%; padding: 1px 6px; font: inherit; color: inherit; text-align: left;
+  border-left: 3px solid transparent; mix-blend-mode: normal; }
+.sheet.text .mark:disabled { cursor: default; }
+.sheet.text .mark.flag { background: color-mix(in srgb, var(--warn) 14%, transparent); border-left-color: var(--warn); }
+.sheet.text .mark.on { background: color-mix(in srgb, var(--warn) 34%, transparent); outline: 2px solid var(--warn); }
+.sheet.text .mark.on.good { background: color-mix(in srgb, var(--up) 28%, transparent); border-left-color: var(--up); outline-color: var(--up); }
+
+.where { margin-top: 4px; padding: 2px 10px; font: inherit; font-size: .88rem; font-weight: 600; color: var(--main);
+  background: none; border: 1px solid var(--main); border-radius: 999px; cursor: pointer; }
+.where.quote { display: block; max-width: 75ch; margin: 2px 0; padding: 2px 6px; font-size: inherit; font-weight: 400; color: inherit;
+  text-align: left; border: 0; border-left: 3px solid var(--line); border-radius: 0; overflow-wrap: anywhere; }
+.where:hover { background: color-mix(in srgb, var(--main) 10%, transparent); }
+.where[aria-pressed="true"] { color: var(--bg); background: var(--main); }
+.where.quote[aria-pressed="true"] { color: inherit; background: color-mix(in srgb, var(--warn) 30%, transparent); border-left-color: var(--warn); }
+.where.quote[data-tone="good"][aria-pressed="true"] { background: color-mix(in srgb, var(--up) 24%, transparent); border-left-color: var(--up); }
+.group details > ul:has(.where) { list-style: none; padding-left: 0; }
+
+@container (max-width: 600px) {
+  .two { grid-template-columns: 1fr; }
+  .score { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .number b { font-size: 4.5rem; }
+}
+@media (max-width: 1100px) {
+  .work { grid-template-columns: minmax(0, 1fr); }
+  #view { order: -1; top: 0; z-index: 2; max-height: 45vh; box-shadow: 0 6px 14px -8px #0006; }
+  #view:has(details:not([open])) { overflow: visible; }
+}

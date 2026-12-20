@@ -40,7 +40,7 @@ function toMonth(s, isEnd, now) {
 
 export function findRanges(text, now) {
   return [...text.matchAll(RANGE)].map((m) => ({
-    text: m[0], start: toMonth(m[1], false, now), end: toMonth(m[2], true, now),
+    index: m.index, text: m[0], start: toMonth(m[1], false, now), end: toMonth(m[2], true, now),
     styles: [m[1], m[2]].filter((s) => /\d/.test(s)).map(dateStyle).filter(Boolean),
   }));
 }
@@ -62,6 +62,11 @@ const headingKey = (t) => {
 
 export function parseResume(lines, now = new Date()) {
   const text = lines.map((l) => l.text).join("\n");
+  // Line numbers, so that every finding can be shown on the resume.
+  const no = new Map(lines.map((l, i) => [l, i]));
+  const starts = [];
+  for (let i = 0, at = 0; i < lines.length; at += lines[i++].text.length + 1) starts.push(at);
+  const lineAt = (index) => Math.max(0, starts.findLastIndex((s) => s <= index));
   const sections = { top: [] };
   let cur = "top";
   for (const line of lines) {
@@ -71,32 +76,34 @@ export function parseResume(lines, now = new Date()) {
   const sectionText = (k) => (sections[k] ?? []).map((l) => l.text).join("\n");
 
   const jobs = (sections.experience ?? []).flatMap((l, i, arr) =>
-    findRanges(l.text, now).map((r) => ({ ...r, line: l.text,
+    findRanges(l.text, now).map((r) => ({ ...r, line: l.text, n: no.get(l),
       intern: /\bintern(ship)?\b/i.test(`${arr[i - 1] && !BULLET.test(arr[i - 1].text) ? arr[i - 1].text : ""} ${l.text}`) })));
-  const bullets = [...collectBullets(sections.experience), ...collectBullets(sections.projects)];
+  const found = [...collectBullets(sections.experience, no), ...collectBullets(sections.projects, no)];
 
   return {
-    text, sections, sectionText, jobs, bullets,
+    text, sections, sectionText, jobs, lineAt,
+    bullets: found.map((b) => b.text), bulletLines: found.map((b) => b.lines),
     months: unionMonths(jobs.filter((j) => !j.intern)),
-    allRanges: findRanges(text, now),
+    allRanges: findRanges(text, now).map((r) => ({ ...r, n: lineAt(r.index) })),
     contact: findContact(lines, text),
     words: text.split(/\s+/).filter((w) => /[a-z0-9]/i.test(w)).length,
   };
 }
 
-function collectBullets(lines = []) {
+function collectBullets(lines = [], no) {
   const out = [];
   let open = null;
   const marked = lines.some((l) => BULLET.test(l.text));
   for (const l of lines) {
     const hasRange = new RegExp(RANGE.source, "i").test(l.text);
-    if (BULLET.test(l.text)) out.push((open = { text: l.text.replace(BULLET, ""), x: l.x }));
-    else if (!marked) { if (l.text.length > 45 && !hasRange) out.push({ text: l.text }); }
+    if (BULLET.test(l.text)) out.push((open = { text: l.text.replace(BULLET, ""), x: l.x, lines: [no.get(l)] }));
+    else if (!marked) { if (l.text.length > 45 && !hasRange) out.push({ text: l.text, lines: [no.get(l)] }); }
     else if (open && !hasRange && (open.text === "" || (l.x != null && l.x > open.x + 1))) {
       open.text = `${open.text} ${l.text}`.trim();
+      open.lines.push(no.get(l));
     } else open = null;
   }
-  return out.map((b) => b.text).filter((t) => t.length > 8);
+  return out.filter((b) => b.text.length > 8);
 }
 
 function findContact(lines, text) {

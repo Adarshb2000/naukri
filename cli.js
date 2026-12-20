@@ -10,7 +10,7 @@ if (!path) { console.error("Usage: node cli.js resume.pdf [job.txt]"); process.e
 const bytes = await readFile(path);
 const { file, resume, result } = await checkFile(basename(path), new Uint8Array(bytes).buffer, pdfjs);
 if (process.env.DEBUG) console.log(file.parserView, "\n", resume.contact, resume.bullets, resume.jobs, resume.months);
-for (const c of result.checks) console.log(`${c.status.padEnd(4)} ${String(c.earned).padStart(4)}/${c.max}  ${c.label}: ${c.detail}`, c.evidence.length ? c.evidence : "");
+for (const c of result.checks) console.log(`${c.status.padEnd(4)} ${String(c.earned).padStart(4)}/${c.max}  ${c.label}: ${c.detail}`, c.evidence.length ? c.evidence.map((e) => e.text) : "");
 console.log("\nBase", result.base, result.limit ?? "");
 if (jdPath) {
   const jd = adjustForJob(await readFile(jdPath, "utf8"), resume);
