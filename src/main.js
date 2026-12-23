@@ -191,18 +191,8 @@ function parserPanel(file) {
   return el;
 }
 
-const link = (href, text) => h("a", { href, target: "_blank", rel: "noreferrer" }, text);
-$("method").append(
-  h("p", {}, "There is no industry-standard ATS score. The vendors below say what they check but do not publish their point weights. The checks here come from their documentation. The points, thresholds and limits are this app's own choices."),
-  h("ul", {},
-    h("li", {}, "Parsing: ", link("https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse", "Greenhouse"), " lists columns, tables, scanned images, contact details in headers and files over 2.5 MB as causes of failed parsing. ",
-      link("https://developer.textkernel.com/tx-platform/v10/resume-parser/overview/parser-output/", "Textkernel"), " flags missing sections, missing job dates, columns and missing contact details."),
-    h("li", {}, "Content: ", link("https://enhancv.com/resources/resume-checker/", "Enhancv"), " checks numbers, repetition, bullet length, sections and date consistency. ",
-      link("https://resumeworded.com/score-guide", "Resume Worded"), " groups its checks into impact, brevity and style."),
-    h("li", {}, "Job match: ", link("https://www.jobscan.co/jobscan-tutorial", "Jobscan"), " ranks hard skills first, then education, job title, soft skills and other keywords. This app puts job title ahead of education and adds years of experience."),
-    h("li", {}, "Rejection: in a small ", link("https://enhancv.com/blog/does-ats-reject-resumes/", "Enhancv survey"), " of 25 US recruiters, 23 said their system does not reject resumes automatically for formatting, content or design.")),
-  h("p", {}, `A job description moves the score by at most ${MAX_SHIFT} points either way: ${Object.entries(FACTORS).map(([k, v]) => `${FACTOR_NAMES[k].toLowerCase()} ${v}`).join(", ")}. Each item found adds its share and each one missing takes the same share away. Required skills count double preferred ones.`),
-  h("p", {}, "Not checked: spelling, grammar, whether claims are true, and skills outside the built-in list. English resumes only."));
+// The rest of "How the score works" is in index.html. This sentence takes its numbers from the scoring code.
+$("shift").textContent = `A job description moves the score by at most ${MAX_SHIFT} points either way: ${Object.entries(FACTORS).map(([k, v]) => `${FACTOR_NAMES[k].toLowerCase()} ${v}`).join(", ")}. Each item found adds its share and each one missing takes the same share away. Required skills count double preferred ones.`;
 
 $("results").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-lines]");

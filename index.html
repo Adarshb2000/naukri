@@ -3,15 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resume Check</title>
+  <title>ATS Resume Checker: free score in your browser | Resume Check</title>
+  <meta name="description" content="Score your resume out of 100 on what applicant tracking systems and resume checkers look at, with every point explained. Free score, worked out in your browser.">
+  <link rel="canonical" href="https://ats.232774.xyz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Resume Check">
+  <meta property="og:title" content="ATS Resume Checker: free score in your browser">
+  <meta property="og:description" content="Score your resume out of 100 on what applicant tracking systems and resume checkers look at, with every point explained.">
+  <meta property="og:url" content="https://ats.232774.xyz/">
+  <meta property="og:image" content="https://ats.232774.xyz/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>Resume Check</h1>
-      <p>Scores a resume on what applicant tracking systems and commercial checkers look at. The score is worked out in this browser.</p>
+      <h1>ATS resume checker</h1>
+      <p>Resume Check scores a resume on what applicant tracking systems and commercial checkers look at. The score is worked out in this browser.</p>
     </header>
     <section class="inputs" aria-label="Your files">
       <label class="drop" id="drop">
@@ -31,7 +42,17 @@
     </div>
     <details class="method">
       <summary>How the score works</summary>
-      <div id="method"></div>
+      <div id="method">
+        <p>There is no industry-standard ATS score. The vendors below say what they check but do not publish their point weights. The checks here come from their documentation. The points, thresholds and limits are this app's own choices.</p>
+        <ul>
+          <li>Parsing: <a href="https://support.greenhouse.io/hc/en-us/articles/200989175-Unsuccessful-resume-parse" target="_blank" rel="noreferrer">Greenhouse</a> lists columns, tables, scanned images, contact details in headers and files over 2.5 MB as causes of failed parsing. <a href="https://developer.textkernel.com/tx-platform/v10/resume-parser/overview/parser-output/" target="_blank" rel="noreferrer">Textkernel</a> flags missing sections, missing job dates, columns and missing contact details.</li>
+          <li>Content: <a href="https://enhancv.com/resources/resume-checker/" target="_blank" rel="noreferrer">Enhancv</a> checks numbers, repetition, bullet length, sections and date consistency. <a href="https://resumeworded.com/score-guide" target="_blank" rel="noreferrer">Resume Worded</a> groups its checks into impact, brevity and style.</li>
+          <li>Job match: <a href="https://www.jobscan.co/jobscan-tutorial" target="_blank" rel="noreferrer">Jobscan</a> ranks hard skills first, then education, job title, soft skills and other keywords. This app puts job title ahead of education and adds years of experience.</li>
+          <li>Rejection: in a small <a href="https://enhancv.com/blog/does-ats-reject-resumes/" target="_blank" rel="noreferrer">Enhancv survey</a> of 25 US recruiters, 23 said their system does not reject resumes automatically for formatting, content or design.</li>
+        </ul>
+        <p id="shift"></p>
+        <p>Not checked: spelling, grammar, whether claims are true, and skills outside the built-in list. English resumes only.</p>
+      </div>
     </details>
   </main>
   <script type="module" src="/src/main.js"></script>
